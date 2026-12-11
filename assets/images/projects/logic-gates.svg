@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Illustration of an AND gate circuit on a breadboard with two buttons and an LED">
+  <rect width="800" height="500" fill="#101216"/>
+  <!-- breadboard -->
+  <rect x="60" y="70" width="680" height="360" rx="14" fill="#e9e4d6"/>
+  <rect x="60" y="238" width="680" height="24" fill="#d6d0bf"/>
+  <g fill="#b9b2a0">
+    <!-- hole grid -->
+    <defs><g id="row">
+      <rect x="90" y="0" width="8" height="8"/><rect x="115" y="0" width="8" height="8"/><rect x="140" y="0" width="8" height="8"/><rect x="165" y="0" width="8" height="8"/><rect x="190" y="0" width="8" height="8"/><rect x="215" y="0" width="8" height="8"/><rect x="240" y="0" width="8" height="8"/><rect x="265" y="0" width="8" height="8"/><rect x="290" y="0" width="8" height="8"/><rect x="315" y="0" width="8" height="8"/><rect x="340" y="0" width="8" height="8"/><rect x="365" y="0" width="8" height="8"/><rect x="390" y="0" width="8" height="8"/><rect x="415" y="0" width="8" height="8"/><rect x="440" y="0" width="8" height="8"/><rect x="465" y="0" width="8" height="8"/><rect x="490" y="0" width="8" height="8"/><rect x="515" y="0" width="8" height="8"/><rect x="540" y="0" width="8" height="8"/><rect x="565" y="0" width="8" height="8"/><rect x="590" y="0" width="8" height="8"/><rect x="615" y="0" width="8" height="8"/><rect x="640" y="0" width="8" height="8"/><rect x="665" y="0" width="8" height="8"/><rect x="690" y="0" width="8" height="8"/>
+    </g></defs>
+    <use href="#row" y="100"/><use href="#row" y="125"/><use href="#row" y="150"/><use href="#row" y="175"/><use href="#row" y="200"/>
+    <use href="#row" y="280"/><use href="#row" y="305"/><use href="#row" y="330"/><use href="#row" y="355"/><use href="#row" y="380"/>
+  </g>
+  <!-- power rails -->
+  <line x1="90" y1="88" x2="710" y2="88" stroke="#e0362c" stroke-width="3"/>
+  <line x1="90" y1="412" x2="710" y2="412" stroke="#2c6fe0" stroke-width="3"/>
+  <!-- buttons -->
+  <g>
+    <rect x="120" y="140" width="60" height="60" rx="6" fill="#2b2b2b"/><circle cx="150" cy="170" r="18" fill="#f0a830"/>
+    <rect x="120" y="300" width="60" height="60" rx="6" fill="#2b2b2b"/><circle cx="150" cy="330" r="18" fill="#f0a830"/>
+  </g>
+  <!-- wires -->
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M180 170 H300 V215 H360" stroke="#2ea44f"/>
+    <path d="M180 330 H300 V285 H360" stroke="#8250df"/>
+    <path d="M520 250 H600" stroke="#e0362c"/>
+  </g>
+  <!-- AND gate symbol -->
+  <path d="M360 190 H440 A60 60 0 0 1 440 310 H360 Z" fill="#101216" stroke="#101216" stroke-width="4"/>
+  <text x="420" y="260" fill="#f0a830" font-family="monospace" font-size="30" font-weight="bold" text-anchor="middle">AND</text>
+  <line x1="500" y1="250" x2="520" y2="250" stroke="#101216" stroke-width="6"/>
+  <!-- LED -->
+  <circle cx="640" cy="250" r="56" fill="#e0362c" opacity="0.2"/>
+  <path d="M615 285 V240 A25 25 0 0 1 665 240 V285 Z" fill="#e0362c"/>
+  <rect x="608" y="282" width="64" height="10" fill="#b52a22"/>
+  <!-- truth table -->
+  <rect x="550" y="112" width="130" height="58" rx="4" fill="#fff" stroke="#d6d0bf"/>
+  <g font-family="monospace" font-size="18" fill="#3a3630">
+    <text x="560" y="135">A B | OUT</text>
+    <text x="560" y="160">1 1 |  1</text>
+  </g>
+</svg>
