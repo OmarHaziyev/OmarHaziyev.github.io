@@ -125,6 +125,81 @@
   line-height: 1.2;
 }
 
+/* ---------- shared page heading ---------- */
+
+.page-head {
+  margin-bottom: 3rem;
+}
+
+.page-head h1 {
+  margin-bottom: 0.15em;
+}
+
+.page-head__lead {
+  max-width: 36rem;
+  color: var(--text-dim);
+  font-size: 1.15rem;
+}
+
+/* ---------- About: personnel-file cards ---------- */
+
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.file-card {
+  position: relative;
+  padding: 1.6rem 1.6rem 1.4rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius);
+}
+
+.file-card--wide {
+  grid-column: 1 / -1;
+}
+
+.file-card--warning {
+  border-left-color: var(--red);
+}
+
+.file-card__title {
+  font-size: 1.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.file-card__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-card__list li {
+  position: relative;
+  padding: 0.35rem 0 0.35rem 1.4rem;
+}
+
+.file-card__list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--amber);
+}
+
+.file-card p {
+  margin: 0;
+}
+
+.file-card__more {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 860px) {
@@ -140,5 +215,9 @@
 
   .facts {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .file-grid {
+    grid-template-columns: 1fr;
   }
 }
