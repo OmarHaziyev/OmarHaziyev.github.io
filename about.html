@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About · Omar Haziyev</title>
-  <meta name="description" content="About Omar Haziyev: background, languages, activities and goals.">
+  <meta name="description" content="About Omar Haziyev: background, languages, things he has done, and where he is headed.">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/pages.css">
@@ -16,63 +16,60 @@
 <body data-page="about">
   <header class="site-header" id="site-header"></header>
 
-  <main class="container section">
-    <header class="page-head">
-      <span class="tag">Personnel file · Night staff</span>
-      <h1>About me</h1>
-      <p class="page-head__lead">
-        The short version. For the long version, survive the
-        <a href="night-shift.html">night shift</a>.
-      </p>
+  <main class="wrap">
+    <header class="floor-head">
+      <h1 class="engraved">About</h1>
+      <p>The short version. The long version is in the basement, if you survive the night.</p>
     </header>
 
-    <div class="file-grid">
-      <article class="file-card">
-        <h2 class="file-card__title">Background</h2>
-        <ul class="file-card__list">
-          <li><strong>ADA University</strong>, Baku</li>
-          <li>BSc in <strong>Computer Science</strong></li>
-        </ul>
-      </article>
+    <dl class="facts">
+      <div class="facts__row">
+        <dt class="engraved">Background</dt>
+        <dd><p>I study Computer Science at ADA University in Baku.</p></dd>
+      </div>
 
-      <article class="file-card">
-        <h2 class="file-card__title">Languages</h2>
-        <ul class="file-card__list">
-          <li><strong>Azerbaijani</strong>: native</li>
-          <li><strong>English</strong>: IELTS 8.0</li>
-        </ul>
-      </article>
+      <div class="facts__row">
+        <dt class="engraved">Languages</dt>
+        <dd><p>Azerbaijani is my native language. My English is IELTS 8.0.</p></dd>
+      </div>
 
-      <article class="file-card file-card--wide">
-        <h2 class="file-card__title">Things I've done</h2>
-        <ul class="file-card__list">
-          <li>Built logic gates (OR, AND, NOT, XOR) on a breadboard with my team. I built the <strong>AND</strong> gate.</li>
-          <li>Went to <strong>School No. 6</strong> and showed 8th grade IB MYP students how algorithmic thinking works, using Microsoft MakeCode.</li>
-          <li>Coded a <strong>line-following robot</strong> on LEGO EV3. I wrote the code, with Claude's help.</li>
-          <li>Built this website, including a horror game.</li>
-        </ul>
-        <a class="file-card__more" href="projects.html">See the projects →</a>
-      </article>
+      <div class="facts__row">
+        <dt class="engraved">Things I've done</dt>
+        <dd>
+          <ul>
+            <li>Built logic gates (OR, AND, NOT, XOR) on a breadboard with my team. The AND gate was mine.</li>
+            <li>Went to School No. 6 and showed 8th grade IB MYP students how algorithmic thinking works, using Microsoft MakeCode.</li>
+            <li>Coded a line-following robot on LEGO EV3. I wrote the code with Claude's help.</li>
+            <li>Built this website, including a horror game.</li>
+          </ul>
+          <p class="about-more"><a href="projects.html">See the projects</a></p>
+        </dd>
+      </div>
 
-      <article class="file-card">
-        <h2 class="file-card__title">Off the clock</h2>
-        <ul class="file-card__list">
-          <li>Video games, a lot of them</li>
-          <li>Time with friends and family</li>
-        </ul>
-      </article>
+      <div class="facts__row">
+        <dt class="engraved">Off the clock</dt>
+        <dd><p>Video games, a lot of them. And time with my friends and family.</p></dd>
+      </div>
 
-      <article class="file-card file-card--warning">
-        <h2 class="file-card__title">Where I'm headed</h2>
-        <p>
-          Honestly? Probably not computer science, at least not until the AI bubble pops.
-          It's hard to know if I'll be unneeded in 5 years or in 50.
-        </p>
-      </article>
-    </div>
+      <div class="facts__row">
+        <dt class="engraved">Where I'm headed</dt>
+        <dd>
+          <p class="facts__quote">
+            Honestly? Probably not computer science, at least not until the AI bubble pops.
+            It's hard to know if I'll be unneeded in 5 years or in 50.
+          </p>
+        </dd>
+      </div>
+    </dl>
+
+    <p class="about-game">
+      <a class="push push--oak" href="night-shift.html">Play Night Shift</a>
+    </p>
   </main>
 
   <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/led.js"></script>
   <script src="js/layout.js"></script>
+  <script src="js/elevator.js"></script>
 </body>
 </html>
