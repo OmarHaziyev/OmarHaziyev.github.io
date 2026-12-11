@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Night Shift at ADA · Omar Haziyev</title>
+  <meta name="description" content="A horror mini-game about Omar Haziyev: survive the night shift at ADA, and every jumpscare unlocks a file.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body data-page="game">
+  <header class="site-header" id="site-header"></header>
+
+  <main class="ns">
+    <div class="ns-stage" id="stage">
+
+      <!-- ============ TITLE SCREEN ============ -->
+      <section class="ns-title" id="title-screen">
+        <img class="ns-title__lurker" id="title-lurker" alt="">
+        <p class="ns-title__kicker"><span class="ns-rec"></span> ADA UNIVERSITY · NIGHT STAFF</p>
+        <h1 class="ns-title__name">Night Shift<br>at ADA</h1>
+        <p class="ns-title__sub">Survive from 12 AM to 6 AM. Every jumpscare unlocks a file about me.</p>
+
+        <div class="ns-title__actions">
+          <button class="btn btn--danger" id="start-btn" type="button">▶ Start shift</button>
+          <button class="btn" id="how-btn" type="button" aria-expanded="false" aria-controls="how">How to play</button>
+          <button class="btn" id="skip-btn" type="button">Skip the scares → read the files</button>
+        </div>
+
+        <ul class="ns-how" id="how" hidden>
+          <li><b>Cameras</b>: click the bar at the bottom or press <kbd>Space</kbd>.</li>
+          <li><b>LINE-E</b> comes from the left, <b>the 8th Graders</b> from the right. Use the <b>light</b> to check a doorway.</li>
+          <li><b>Doors</b> lock with a logic gate: flip the switches until the output is <b>1</b>.</li>
+          <li><b>The AI Bubble</b> grows on CAM 6. Release the pressure before it pops.</li>
+          <li>Everything uses <b>power</b>. Run out and the lights go off.</li>
+          <li>3 write-ups and you're fired.</li>
+        </ul>
+
+        <p class="ns-title__warn">⚠ Contains jumpscares and loud sounds.</p>
+      </section>
+
+      <!-- ============ OFFICE ============ -->
+      <section class="ns-office" id="office" hidden>
+        <div class="ns-office__bg" id="office-bg"></div>
+
+        <div class="ns-door ns-door--left" data-side="left">
+          <div class="ns-door__hall"></div>
+          <img class="ns-door__threat" alt="" hidden>
+          <div class="ns-door__light"></div>
+          <div class="ns-door__shutter"></div>
+        </div>
+        <div class="ns-door ns-door--right" data-side="right">
+          <div class="ns-door__hall"></div>
+          <img class="ns-door__threat" alt="" hidden>
+          <div class="ns-door__light"></div>
+          <div class="ns-door__shutter"></div>
+        </div>
+
+        <div class="ns-panel ns-panel--left">
+          <button class="ns-btn ns-btn--door" data-action="door" data-side="left" type="button">DOOR</button>
+          <button class="ns-btn ns-btn--light" data-action="light" data-side="left" type="button">LIGHT</button>
+        </div>
+        <div class="ns-panel ns-panel--right">
+          <button class="ns-btn ns-btn--door" data-action="door" data-side="right" type="button">DOOR</button>
+          <button class="ns-btn ns-btn--light" data-action="light" data-side="right" type="button">LIGHT</button>
+        </div>
+
+        <!-- logic-gate lock popup -->
+        <div class="ns-gate" id="gate" hidden>
+          <p class="ns-gate__title">LOCK CIRCUIT · <span id="gate-name">AND</span></p>
+          <div class="ns-gate__row">
+            <div class="ns-gate__inputs">
+              <button class="ns-switch" id="gate-a" type="button">A <b>0</b></button>
+              <button class="ns-switch" id="gate-b" type="button">B <b>0</b></button>
+            </div>
+            <span class="ns-gate__symbol" id="gate-symbol">AND</span>
+            <span class="ns-gate__arrow">→</span>
+            <span class="ns-gate__out" id="gate-out">0</span>
+          </div>
+          <p class="ns-gate__hint">Make the output <b>1</b> to close the door</p>
+        </div>
+
+        <!-- HUD -->
+        <div class="ns-hud ns-hud--tl">
+          <span class="ns-hud__label">Write-ups</span>
+          <span class="ns-strikes" id="strikes"></span>
+        </div>
+        <div class="ns-hud ns-hud--tr">
+          <span class="ns-clock" id="clock">12 AM</span>
+          <span class="ns-hud__label">Night 1</span>
+        </div>
+        <div class="ns-hud ns-hud--bl">
+          <span>Power left: <b id="power">100</b>%</span>
+          <span class="ns-usage">Usage: <span id="usage"></span></span>
+        </div>
+        <div class="ns-hud ns-hud--br">
+          <span>Files: <b id="files-found">0</b>/4</span>
+          <button class="ns-mute" id="mute-btn" type="button" aria-pressed="false">♪ Sound on</button>
+        </div>
+
+        <button class="ns-cam-toggle" id="cam-toggle" type="button">▲ CAMERAS <kbd>SPACE</kbd></button>
+
+        <!-- camera monitor -->
+        <div class="ns-monitor" id="monitor" hidden>
+          <div class="ns-feed" id="feed">
+            <div class="ns-feed__room" id="feed-room"></div>
+            <img class="ns-feed__threat" id="feed-robot" alt="" hidden>
+            <img class="ns-feed__threat" id="feed-graders" alt="" hidden>
+            <img class="ns-feed__bubble" id="feed-bubble" alt="" hidden>
+            <canvas class="ns-feed__static" id="static" width="160" height="90"></canvas>
+            <p class="ns-feed__label"><span class="ns-rec"></span> <span id="feed-cam">CAM 1</span> · <span id="feed-name">Robotics Lab</span></p>
+            <p class="ns-feed__time" id="feed-time">12 AM</p>
+            <div class="ns-feed__server" id="server-ui" hidden>
+              <p>SERVER PRESSURE <b id="pressure">0</b>%</p>
+              <div class="ns-meter"><span id="pressure-bar"></span></div>
+              <button class="ns-btn ns-btn--vent" id="vent-btn" type="button">RELEASE PRESSURE</button>
+            </div>
+          </div>
+          <nav class="ns-map" id="cam-map" aria-label="Camera map">
+            <svg class="ns-map__paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="17,13 49,13 23,57 47,88" />
+              <polyline points="81,13 75,57 51,88" />
+              <polyline points="93,81 53,90" class="is-dashed" />
+            </svg>
+            <span class="ns-map__you">YOU</span>
+          </nav>
+        </div>
+
+        <!-- power out darkness -->
+        <div class="ns-dark" id="dark" hidden></div>
+      </section>
+
+      <!-- ============ JUMPSCARE ============ -->
+      <div class="ns-scare" id="scare" hidden>
+        <img class="ns-scare__img" id="scare-img" alt="">
+        <p class="ns-scare__line" id="scare-line"></p>
+      </div>
+
+      <!-- ============ FILE CARD ============ -->
+      <div class="ns-file" id="file" hidden>
+        <article class="ns-file__card" role="dialog" aria-labelledby="file-title">
+          <span class="ns-file__label" id="file-label">FILE 01 · UNLOCKED</span>
+          <h2 class="ns-file__title" id="file-title"></h2>
+          <img class="ns-file__photo" id="file-photo" alt="Omar Haziyev" hidden>
+          <ul class="ns-file__lines" id="file-lines"></ul>
+          <a class="ns-file__link" id="file-link" hidden></a>
+          <button class="btn btn--danger" id="file-continue" type="button">Back to the shift</button>
+        </article>
+      </div>
+
+      <!-- ============ END / DOSSIER ============ -->
+      <section class="ns-end" id="end" hidden>
+        <p class="ns-end__kicker" id="end-kicker">6:00 AM</p>
+        <h2 class="ns-end__title" id="end-title">Shift survived</h2>
+        <p class="ns-end__sub" id="end-sub"></p>
+        <div class="ns-dossier" id="dossier"></div>
+        <div class="ns-end__actions">
+          <button class="btn btn--danger" id="again-btn" type="button">▶ Play again</button>
+          <a class="btn" href="about.html">About page</a>
+          <a class="btn" href="projects.html">Projects</a>
+        </div>
+      </section>
+
+      <p class="ns-rotate">Turn your phone sideways to play</p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script type="module" src="js/game/main.js"></script>
+</body>
+</html>
