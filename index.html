@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Omar Haziyev</title>
-  <meta name="description" content="Omar Haziyev — Computer Science student at ADA University.">
+  <meta name="description" content="Omar Haziyev, Computer Science student at ADA University.">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/pages.css">
@@ -17,60 +17,68 @@
   <header class="site-header" id="site-header"></header>
 
   <main>
-    <section class="hero container">
+    <section class="hero wrap">
       <div class="hero__text">
-        <span class="tag">Subject identified</span>
-        <h1 class="hero__name">Omar Haziyev</h1>
-        <p class="hero__role">Computer Science @ ADA University</p>
+        <h1 class="hero__name engraved"><span>Omar</span><span>Haziyev</span></h1>
         <p class="hero__intro">
-          I'm a CS student in Baku. Most of my free time goes to video games,
-          and the rest goes to my friends and family.
+          I study Computer Science at ADA University in Baku. Most of my free
+          time goes to video games, and the rest to my friends and family.
         </p>
-        <p class="hero__intro">
-          This site has my projects from SITE 1101, and a game I built where
-          you survive a night in the ADA lab. If you'd rather not get scared,
-          the regular pages have everything too.
+        <p>
+          This site works like a building. Take the elevator up to see who I am
+          and what I've built, or go down to the basement, where there's a horror
+          game I made.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--danger" href="night-shift.html">▶ Start the night shift</a>
-          <a class="btn" href="about.html">About me</a>
-          <a class="btn" href="projects.html">Projects</a>
+          <a class="push push--oak" href="night-shift.html">Play Night Shift</a>
+          <a class="push" href="about.html">About me</a>
+          <a class="push" href="projects.html">See my projects</a>
         </div>
       </div>
 
-      <div class="hero__photo">
-        <div class="cam-frame">
-          <img src="assets/images/profile.jpg" alt="Omar taking a mirror selfie in an elevator, wearing headphones and a dark jacket">
-          <span class="cam-frame__label">CAM 03 · ELEVATOR</span>
-          <span class="cam-frame__time" id="cam-time">12:00 AM</span>
-        </div>
-      </div>
+      <figure class="mirror hero__photo">
+        <img src="assets/images/profile.jpg" alt="Omar taking a mirror selfie in an elevator, wearing headphones and a dark jacket">
+      </figure>
     </section>
 
-    <section class="container home-facts" aria-label="Quick facts">
-      <div class="facts">
-        <div class="fact">
-          <span class="fact__label">University</span>
-          <span class="fact__value">ADA</span>
-        </div>
-        <div class="fact">
-          <span class="fact__label">Major</span>
-          <span class="fact__value">Computer Science</span>
-        </div>
-        <div class="fact">
-          <span class="fact__label">Languages</span>
-          <span class="fact__value">AZ · EN</span>
-        </div>
-        <div class="fact">
-          <span class="fact__label">IELTS</span>
-          <span class="fact__value">8.0</span>
-        </div>
-      </div>
+    <section class="directory wrap" aria-labelledby="directory-title">
+      <h2 id="directory-title" class="engraved">Directory</h2>
+      <ul class="dir-list">
+        <li>
+          <a href="projects.html">
+            <span class="dir-list__floor" aria-hidden="true">3</span>
+            <span class="dir-list__name">Projects</span>
+            <span class="dir-list__what">Logic gates, Hour of Code, and a line-following robot</span>
+          </a>
+        </li>
+        <li>
+          <a href="about.html">
+            <span class="dir-list__floor" aria-hidden="true">2</span>
+            <span class="dir-list__name">About</span>
+            <span class="dir-list__what">Background, languages, and where I'm headed</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html" aria-current="page">
+            <span class="dir-list__floor" aria-hidden="true">1</span>
+            <span class="dir-list__name">Home</span>
+            <span class="dir-list__what dir-list__here">You are here</span>
+          </a>
+        </li>
+        <li>
+          <a href="night-shift.html">
+            <span class="dir-list__floor" aria-hidden="true">B</span>
+            <span class="dir-list__name">Night Shift</span>
+            <span class="dir-list__what">A horror game in the basement. Survive until 6 AM.</span>
+          </a>
+        </li>
+      </ul>
     </section>
   </main>
 
   <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/led.js"></script>
   <script src="js/layout.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/elevator.js"></script>
 </body>
 </html>
