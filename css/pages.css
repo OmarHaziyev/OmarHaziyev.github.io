@@ -318,7 +318,7 @@
 
   .hero__photo {
     order: -1;
-    max-width: 300px;
+    max-width: min(300px, 62vw);
   }
 
   .facts__row {

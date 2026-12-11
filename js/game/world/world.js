@@ -99,7 +99,9 @@ export function createWorld(canvas, game) {
 
   /* camera feeds render at lower resolution, like real CCTV */
   function applyPixelRatio() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    // phones get a lower cap: their screens are dense and their GPUs are small
+    const cap = matchMedia("(pointer: coarse)").matches ? 1.25 : 1.75;
+    const dpr = Math.min(window.devicePixelRatio || 1, cap);
     renderer.setPixelRatio(view === "office" ? dpr : Math.max(0.5, dpr * 0.5));
   }
 

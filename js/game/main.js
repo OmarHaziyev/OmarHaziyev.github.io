@@ -106,6 +106,8 @@ function startNight() {
 
   screens.title.hidden = true;
   screens.office.hidden = false;
+  // on a phone held sideways, scroll the header away so the game fills the screen
+  if (matchMedia("(max-height: 500px)").matches) screens.stage.scrollIntoView({ block: "start" });
   startHum();
   last = performance.now();
 }

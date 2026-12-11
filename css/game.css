@@ -42,6 +42,7 @@ body[data-page="game"] .plate__link {
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
+  -webkit-touch-callout: none;
   color: #ece7dd;
 }
 
@@ -771,6 +772,12 @@ body[data-page="game"] .plate__link {
   color: var(--ink);
 }
 
+/* the notice never grows past the stage; long ones scroll */
+.ns-notice {
+  max-height: 94%;
+  overflow-y: auto;
+}
+
 .ns-notice__photo {
   float: right;
   width: 11cqw;
@@ -964,5 +971,93 @@ body[data-page="game"] .plate__link {
     color: #ffd98a;
     z-index: 30;
     pointer-events: none;
+  }
+}
+
+/* ================= phones held sideways ================= */
+
+/* short screens: the game takes the whole height, the header scrolls away */
+@media (max-height: 500px) and (orientation: landscape) {
+  body[data-page="game"] .site-header {
+    position: static;
+  }
+
+  body[data-page="game"] .ns {
+    padding: 0;
+  }
+
+  body[data-page="game"] .ns-stage {
+    width: min(100%, 100dvh * 16 / 9);
+    border-radius: 0;
+  }
+
+  .ns-notice {
+    width: min(62cqw, 94%);
+    padding: 2cqw 2.6cqw;
+  }
+
+  .ns-notice__title {
+    font-size: 5cqw;
+  }
+}
+
+/* touch screens: finger-sized buttons, no keyboard hints */
+@media (pointer: coarse) {
+  .ns kbd {
+    display: none;
+  }
+
+  .ns-key__cap {
+    width: max(4.2cqw, 44px);
+    height: max(4.2cqw, 44px);
+  }
+
+  .ns-key {
+    font-size: max(0.7rem, 1cqw);
+  }
+
+  .ns-gate {
+    width: max(30cqw, 300px);
+    max-width: 94%;
+  }
+
+  .ns-switch i {
+    width: max(4cqw, 48px);
+    height: max(2.1cqw, 26px);
+    border-radius: 13px;
+  }
+
+  .ns-switch i::after {
+    top: 3px;
+    left: 3px;
+    width: max(1.6cqw, 20px);
+    height: max(1.6cqw, 20px);
+  }
+
+  .ns-switch.is-on i::after {
+    transform: translateX(max(1.9cqw, 22px));
+  }
+
+  .ns-map {
+    width: 36cqw;
+    height: 24cqw;
+  }
+
+  .ns-map__cam {
+    width: max(3.2cqw, 36px);
+    height: max(3.2cqw, 36px);
+  }
+
+  .ns-cam-toggle {
+    min-height: 40px;
+  }
+
+  .ns-mute {
+    min-height: 30px;
+    padding: 0 12px;
+  }
+
+  .ns-server .push {
+    min-height: 40px;
   }
 }
