@@ -1,26 +1,39 @@
 /* ==========================================================
-   base.css — colors, fonts, reset, shared utility styles
+   base.css — design tokens, reset and type.
+   Concept: the site is a building, the navigation is the
+   elevator from my profile photo. Colours are taken from
+   that photo: brushed steel, oak panels, a red LED display.
    ========================================================== */
 
 :root {
-  /* Night-shift palette */
-  --bg:          #0a0b0d;
-  --bg-raised:   #13151a;
-  --bg-panel:    #1a1d23;
-  --line:        #2a2e36;
-  --text:        #ddd8cb;
-  --text-dim:    #8f8b82;
-  --red:         #e0362c;
-  --red-dim:     #6e1d18;
-  --amber:       #f0a830;
-  --cam-green:   #7ee08a;
+  /* palette */
+  --steel:       #d5d8db;
+  --steel-deep:  #bfc3c8;
+  --steel-edge:  #9ca1a7;
+  --oak:         #a8744a;
+  --oak-deep:    #7a5032;
+  --ink:         #25211d;
+  --ink-soft:    #5a534b;
+  --lit:         #fff3d6;
+  --led:         #ff3b2f;
+  --led-off:     #3b1713;
+  --window:      #1b1815;   /* LED display glass */
+  --concrete:    #2e2b28;   /* basement */
 
-  --font-display: "VT323", "Courier New", monospace;
-  --font-body:    "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-mono:    "IBM Plex Mono", "Consolas", monospace;
+  /* type: building signage for headings, a legibility face for reading */
+  --font-sign: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
 
-  --radius: 4px;
-  --max-width: 1100px;
+  /* scale: perfect fourth (1.333) from 18px */
+  --step-0: 1.125rem;
+  --step-1: 1.5rem;
+  --step-2: 2rem;
+  --step-3: 2.666rem;
+  --step-4: 3.555rem;
+  --step-5: 4.74rem;
+
+  --measure: 34em;
+  --wrap: 1120px;
 }
 
 *,
@@ -29,37 +42,24 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-}
 
-/* faint CRT scanlines over every page */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.025) 0,
-    rgba(255, 255, 255, 0.025) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  z-index: 1000;
+  /* brushed steel: fine horizontal grain over a soft sheen */
+  background-color: var(--steel);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.03) 0 1px, transparent 1px 7px),
+    linear-gradient(100deg, rgba(255, 255, 255, 0.35), transparent 35%, rgba(255, 255, 255, 0.18) 65%, transparent);
+
 }
 
 main {
@@ -67,95 +67,97 @@ main {
 }
 
 img {
-  max-width: 100%;
   display: block;
+  max-width: 100%;
 }
 
 a {
-  color: var(--amber);
-  text-decoration: none;
+  color: var(--oak-deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--ink);
 }
 
 h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: 0.02em;
-  margin: 0 0 0.5em;
+  margin: 0;
+  font-family: var(--font-sign);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
 }
 
-h1 { font-size: clamp(3rem, 8vw, 5.5rem); }
-h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
-h3 { font-size: 1.9rem; }
+h1 { font-size: clamp(var(--step-4), 11vw, 9rem); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
 
 p {
   margin: 0 0 1em;
+  max-width: var(--measure);
+}
+
+strong {
+  font-weight: 700;
 }
 
 :focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
-/* ---------- utilities ---------- */
-
-.container {
+.wrap {
   width: 100%;
-  max-width: var(--max-width);
+  max-width: var(--wrap);
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-.section {
-  padding: 4.5rem 0;
-}
-
-.tag {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--red);
-}
-
-.btn {
+/* push buttons, like the call buttons outside an elevator */
+.push {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1.3rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg-panel);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, transform 0.1s;
-}
-
-.btn:hover {
-  border-color: var(--amber);
+  gap: 0.6em;
+  padding: 0.7em 1.3em;
+  border: 1px solid var(--steel-edge);
+  border-radius: 6px;
+  background: linear-gradient(#e6e8ea, #c7cbd0);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 0 var(--steel-edge),
+    0 3px 6px rgba(0, 0, 0, 0.15);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.btn:active {
-  transform: translateY(1px);
+.push:hover {
+  background: linear-gradient(#eef0f1, #d0d4d8);
+  color: var(--ink);
 }
 
-.btn--danger {
-  background: var(--red);
-  border-color: var(--red);
+.push:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 0 var(--steel-edge);
+}
+
+.push--oak {
+  border-color: var(--oak-deep);
+  background: linear-gradient(#b98258, #93603b);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2px 0 #5e3d26,
+    0 3px 6px rgba(0, 0, 0, 0.2);
+  color: #fff8ec;
+}
+
+.push--oak:hover {
+  background: linear-gradient(#c38c62, #9c6742);
   color: #fff;
-}
-
-.btn--danger:hover {
-  background: #f04a3f;
-  border-color: #f04a3f;
 }
 
 .visually-hidden {
@@ -169,7 +171,6 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

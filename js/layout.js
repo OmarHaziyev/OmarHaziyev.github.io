@@ -1,19 +1,22 @@
 /* ==========================================================
-   layout.js — builds the navbar and footer on every page,
-   so they live in one place instead of being copy-pasted.
+   layout.js — builds the elevator panel (navigation) and the
+   footer plate on every page, so they live in one place.
 
    Each page marks itself with <body data-page="home|about|projects|game">
    and provides empty <header id="site-header"> / <footer id="site-footer">.
+   Needs led.js loaded first.
    ========================================================== */
 
 const REPO_URL = "https://github.com/OmarHaziyev/OmarHaziyev.github.io";
 
-const NAV_ITEMS = [
-  { id: "home",     label: "Home",          href: "index.html" },
-  { id: "about",    label: "About",         href: "about.html" },
-  { id: "projects", label: "Projects",      href: "projects.html" },
-  { id: "game",     label: "▶ Night Shift", href: "night-shift.html", game: true },
+/* every page is a floor of the building */
+const FLOORS = [
+  { floor: "B", id: "game",     label: "Night Shift", href: "night-shift.html" },
+  { floor: "1", id: "home",     label: "Home",        href: "index.html" },
+  { floor: "2", id: "about",    label: "About",       href: "about.html" },
+  { floor: "3", id: "projects", label: "Projects",    href: "projects.html" },
 ];
+window.SITE_FLOORS = FLOORS;
 
 const GITHUB_ICON = `
   <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -28,49 +31,39 @@ const GITHUB_ICON = `
   </svg>`;
 
 function buildHeader(currentPage) {
-  const links = NAV_ITEMS.map((item) => {
-    const classes = ["nav__link"];
-    if (item.game) classes.push("nav__link--game");
-    if (item.id === currentPage) classes.push("is-active");
-    const current = item.id === currentPage ? ' aria-current="page"' : "";
-    return `<li><a class="${classes.join(" ")}" href="${item.href}"${current}>${item.label}</a></li>`;
+  const buttons = FLOORS.map((f) => {
+    const current = f.id === currentPage;
+    return `
+      <li>
+        <a class="floor${current ? " is-current" : ""}" href="${f.href}" data-floor="${f.floor}"
+           ${current ? 'aria-current="page"' : ""}>
+          <span class="floor__btn" aria-hidden="true">${f.floor}</span>
+          <span class="floor__label">${f.label}</span>
+        </a>
+      </li>`;
   }).join("");
 
   return `
-    <nav class="nav container" aria-label="Main">
-      <a class="nav__brand" href="index.html">
-        <span class="nav__rec" aria-hidden="true"></span>
-        OMAR.H
+    <div class="panel wrap">
+      <a class="panel__home" href="index.html" data-floor="1">
+        <span class="panel__display" id="floor-display"></span>
+        <span class="panel__name">Omar Haziyev</span>
       </a>
-      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">MENU</button>
-      <ul class="nav__links" id="nav-links">${links}</ul>
-    </nav>`;
+      <nav aria-label="Floors">
+        <ol class="floors">${buttons}</ol>
+      </nav>
+    </div>`;
 }
 
 function buildFooter() {
   const year = new Date().getFullYear();
   return `
-    <div class="footer container">
-      <span>© ${year} Omar Haziyev · SITE 1101 · ADA University</span>
-      <div class="footer__links">
-        <a class="icon-link" href="${REPO_URL}" target="_blank" rel="noopener"
-           aria-label="Source code on GitHub">
-          ${GITHUB_ICON}<span>Source</span>
-        </a>
-      </div>
+    <div class="plate wrap">
+      <p class="plate__text">Built by Omar Haziyev for SITE 1101 at ADA University, ${year}.</p>
+      <a class="plate__link" href="${REPO_URL}" target="_blank" rel="noopener">
+        ${GITHUB_ICON}<span>Source code on GitHub</span>
+      </a>
     </div>`;
-}
-
-function setupMobileMenu() {
-  const toggle = document.querySelector(".nav__toggle");
-  const links = document.getElementById("nav-links");
-  if (!toggle || !links) return;
-
-  toggle.addEventListener("click", () => {
-    const open = links.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "CLOSE" : "MENU";
-  });
 }
 
 function initLayout() {
@@ -80,7 +73,10 @@ function initLayout() {
 
   if (header) header.innerHTML = buildHeader(page);
   if (footer) footer.innerHTML = buildFooter();
-  setupMobileMenu();
+
+  const current = FLOORS.find((f) => f.id === page);
+  const display = document.getElementById("floor-display");
+  if (display && current && window.LED) window.LED.render(display, current.floor);
 }
 
 initLayout();

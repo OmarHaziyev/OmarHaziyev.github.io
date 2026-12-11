@@ -1,169 +1,254 @@
 /* ==========================================================
-   layout.css — navbar and footer (shared by every page)
+   layout.css — the elevator panel (navigation), the footer
+   plate, the LED display and the elevator doors transition.
    ========================================================== */
 
-/* ---------- navbar ---------- */
+/* ---------- LED display (shared) ---------- */
+
+.led {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.led .led-off { fill: var(--led-off); }
+.led .led-on  { fill: var(--led); filter: drop-shadow(0 0 3px rgba(255, 59, 47, 0.85)); }
+
+/* ---------- elevator panel ---------- */
 
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: rgba(10, 11, 13, 0.92);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--line);
+  z-index: 50;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 3px),
+    linear-gradient(#cdd0d4, #b9bdc2);
+  border-bottom: 1px solid var(--steel-edge);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
-.nav {
+.panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  gap: 1.5rem;
+  min-height: 88px;
 }
 
-.nav__brand {
+.panel__home {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  color: var(--text);
-}
-
-.nav__brand:hover {
+  gap: 1rem;
+  color: var(--ink);
   text-decoration: none;
 }
 
-/* blinking red "recording" dot */
-.nav__rec {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--red);
-  animation: rec-blink 1.4s steps(1) infinite;
-}
-
-@keyframes rec-blink {
-  50% { opacity: 0; }
-}
-
-.nav__links {
+.panel__display {
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  list-style: none;
+  justify-content: center;
+  min-width: 46px;
+  height: 46px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--window);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.panel__name {
+  font-family: var(--font-sign);
+  font-size: var(--step-1);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.floors {
+  display: flex;
+  gap: 1.1rem;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.nav__link {
-  display: block;
-  padding: 0.45rem 0.8rem;
-  border-radius: var(--radius);
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: var(--text-dim);
-}
-
-.nav__link:hover {
-  color: var(--text);
+.floor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ink-soft);
   text-decoration: none;
 }
 
-.nav__link.is-active {
-  color: var(--text);
-  background: var(--bg-panel);
+/* round elevator button with a ring that lights up */
+.floor__btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid #a3a8ae;
+  background: radial-gradient(circle at 40% 35%, #f2f3f4, #c4c8cd 70%);
+  box-shadow:
+    inset 0 -2px 3px rgba(0, 0, 0, 0.15),
+    0 2px 3px rgba(0, 0, 0, 0.25);
+  color: var(--ink);
+  font-family: var(--font-sign);
+  font-size: 1.35rem;
+  font-weight: 800;
+  transition: box-shadow 0.15s, border-color 0.15s;
 }
 
-.nav__link--game {
-  color: var(--red);
-  border: 1px solid var(--red-dim);
+.floor__label {
+  font-size: 0.8rem;
+  line-height: 1;
 }
 
-.nav__link--game:hover,
-.nav__link--game.is-active {
-  color: #fff;
-  background: var(--red);
-  border-color: var(--red);
+.floor:hover .floor__btn {
+  border-color: var(--ink-soft);
 }
 
-.nav__toggle {
-  display: none;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--text);
-  padding: 0.4rem 0.6rem;
-  font-family: var(--font-mono);
-  cursor: pointer;
+.floor:hover {
+  color: var(--ink);
 }
 
-/* ---------- footer ---------- */
+.floor:active .floor__btn {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.floor.is-current .floor__btn {
+  border-color: #ffd98a;
+  box-shadow:
+    0 0 0 2px rgba(255, 217, 138, 0.6),
+    0 0 16px 2px rgba(255, 200, 110, 0.85),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.1);
+}
+
+.floor.is-current {
+  color: var(--ink);
+}
+
+.floor:focus-visible {
+  outline: none;
+}
+
+.floor:focus-visible .floor__btn {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- footer plate ---------- */
 
 .site-footer {
-  border-top: 1px solid var(--line);
-  background: var(--bg-raised);
-  padding: 2rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--text-dim);
+  margin-top: 5rem;
+  padding: 1.6rem 0 2rem;
+  border-top: 1px solid var(--steel-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-.footer {
+.plate {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 1rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
 }
 
-.footer__links {
-  display: flex;
-  gap: 0.75rem;
+.plate__text {
+  margin: 0;
 }
 
-.icon-link {
+.plate__link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--text-dim);
-}
-
-.icon-link:hover {
-  color: var(--text);
+  color: var(--ink);
+  font-weight: 700;
   text-decoration: none;
 }
 
-.icon-link svg {
+.plate__link:hover {
+  text-decoration: underline;
+}
+
+.plate__link svg {
   width: 22px;
   height: 22px;
   fill: currentColor;
 }
 
-/* ---------- mobile ---------- */
+/* ---------- elevator doors (page transition) ---------- */
 
-@media (max-width: 720px) {
-  .nav__toggle {
-    display: block;
+.doors {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.doors__leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #b6bbc0, #dfe2e5 45%, #c3c7cc);
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.doors__leaf--left {
+  left: 0;
+  transform: translateX(-101%);
+  box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.25);
+}
+
+.doors__leaf--right {
+  right: 0;
+  transform: translateX(101%);
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.5);
+}
+
+.doors.is-shut {
+  pointer-events: auto;
+}
+
+.doors.is-shut .doors__leaf {
+  transform: translateX(0);
+}
+
+.doors.no-anim .doors__leaf {
+  transition: none;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  .panel {
+    min-height: 72px;
+    gap: 0.75rem;
   }
 
-  .nav__links {
+  .panel__name {
     display: none;
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 0.75rem 1.5rem 1.25rem;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
   }
 
-  .nav__links.is-open {
-    display: flex;
+  .panel__display {
+    height: 38px;
   }
 
-  .nav__link {
-    padding: 0.75rem 0.8rem;
+  .floors {
+    gap: 0.7rem;
+  }
+
+  .floor__btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+  }
+
+  .floor__label {
+    font-size: 0.7rem;
   }
 }
