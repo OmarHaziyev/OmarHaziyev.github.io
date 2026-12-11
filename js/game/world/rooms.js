@@ -8,6 +8,7 @@
 
 import * as THREE from "three";
 import * as T from "./textures.js";
+import { createBreadboard } from "./models.js";
 
 /* ---------------- small builders ---------------- */
 
@@ -229,7 +230,7 @@ export function buildOffice() {
       openY: doorH / 2 + doorH + 0.05,
       closedY: doorH / 2,
       anchor: new THREE.Vector3(plateX - sx * 0.02, 1.3, -0.3),
-      spot: { pos: [sx * (W / 2 + 1.2), 0, doorZ], rotY: -sx * Math.PI / 2 },
+      spot: { pos: [sx * (W / 2 + 0.6), 0, doorZ], rotY: -sx * Math.PI / 2 },
     };
   }
 
@@ -266,13 +267,12 @@ export function buildOffice() {
   screenLight.position.set(0.05, 1.0, 0.5);
   scene.add(screenLight);
 
-  // breadboard from Project 1, LED blinking
-  box(scene, [0.32, 0.02, 0.12], std({ map: T.breadboard(), roughness: 0.6 }), [-0.75, 0.795, 0.42]);
-  const ledMat = new THREE.MeshStandardMaterial({ color: 0x300000, emissive: 0xff2a1a, emissiveIntensity: 3 });
-  add(scene, new THREE.SphereGeometry(0.012, 12, 8), ledMat, [-0.64, 0.815, 0.42], [0, 0, 0], false);
-  for (const dx of [-0.85, -0.79]) {
-    box(scene, [0.03, 0.02, 0.03], std({ color: 0x222222 }), [dx, 0.815, 0.42]);
-  }
+  // breadboard from Project 1: the AND gate, LED blinking
+  const board = createBreadboard();
+  board.position.set(-0.75, 0.785, 0.42);
+  board.rotation.y = 0.12;
+  scene.add(board);
+  const ledMat = board.userData.ledMat;
 
   // mug and an energy drink
   const ceramic = std({ color: 0xe9e9e4, roughness: 0.3 });

@@ -8,7 +8,7 @@
 
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { tabletScreen } from "./textures.js";
+import { tabletScreen, breadboard } from "./textures.js";
 
 const mat = (opts) => new THREE.MeshStandardMaterial(opts);
 
@@ -285,5 +285,79 @@ export function createBubble(envMap) {
       inner.intensity = 0.6 + Math.sin(t * 3) * 0.3;
     },
   };
+  return g;
+}
+
+/* ================= Project 1: the AND gate on a breadboard ================= */
+
+/* Two push buttons, two transistors in series, a resistor and an LED,
+   wired up with jumper cables. 0.32 m long; sits with its base at y = 0. */
+export function createBreadboard() {
+  const g = new THREE.Group();
+  g.name = "breadboard";
+  const holes = mat({ map: breadboard(), roughness: 0.6 });
+  const edge = mat({ color: 0xe4dfd2, roughness: 0.7 });
+  const board = mesh(new THREE.BoxGeometry(0.32, 0.02, 0.12), [edge, edge, holes, edge, edge, edge], [0, 0.01, 0]);
+  g.add(board);
+  const top = 0.02;
+
+  // push buttons: inputs A and B
+  const switchBase = mat({ color: 0x1b1b1d, roughness: 0.5 });
+  [[-0.11, 0xd23b2b], [-0.06, 0x2f6fd0]].forEach(([x, color]) => {
+    g.add(mesh(new THREE.BoxGeometry(0.026, 0.009, 0.026), switchBase, [x, top + 0.0045, -0.01]));
+    g.add(mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.009, 16), mat({ color, roughness: 0.4 }), [x, top + 0.013, -0.01]));
+  });
+
+  // two transistors in series: the AND
+  const black = mat({ color: 0x141414, roughness: 0.45 });
+  const leg = mat({ color: 0xb9bcc0, metalness: 0.9, roughness: 0.3 });
+  [0.0, 0.035].forEach((x) => {
+    const body = mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.018, 16, 1, false, 0, Math.PI), black, [x, top + 0.018, 0.012]);
+    g.add(body);
+    g.add(mesh(new THREE.BoxGeometry(0.017, 0.018, 0.0002), black, [x, top + 0.018, 0.012]));
+    for (const dx of [-0.005, 0, 0.005]) {
+      g.add(mesh(new THREE.CylinderGeometry(0.0006, 0.0006, 0.01, 6), leg, [x + dx, top + 0.005, 0.012]));
+    }
+  });
+
+  // resistor
+  const resistor = mesh(new THREE.CapsuleGeometry(0.0028, 0.012, 4, 10), mat({ color: 0xd9c7a0, roughness: 0.6 }), [0.075, top + 0.006, -0.02], [0, 0, Math.PI / 2]);
+  g.add(resistor);
+  [-0.002, 0.003].forEach((dx, i) => g.add(mesh(new THREE.CylinderGeometry(0.0031, 0.0031, 0.0016, 10),
+    mat({ color: i ? 0x8a2b1a : 0x3a2a12 }), [0.075 + dx, top + 0.006, -0.02], [0, 0, Math.PI / 2])));
+
+  // the output LED
+  const ledMat = new THREE.MeshStandardMaterial({ color: 0x5a0a06, emissive: 0xff2a1a, emissiveIntensity: 3, roughness: 0.2 });
+  g.add(mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.008, 16), ledMat, [0.115, top + 0.009, 0.0]));
+  g.add(mesh(new THREE.SphereGeometry(0.005, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), ledMat, [0.115, top + 0.013, 0.0]));
+  for (const dz of [-0.002, 0.002]) {
+    g.add(mesh(new THREE.CylinderGeometry(0.0005, 0.0005, 0.006, 6), leg, [0.115, top + 0.003, dz]));
+  }
+
+  // jumper wires: little arches from hole to hole
+  const wires = [
+    [0xd23b2b, [-0.145, -0.05], [-0.11, -0.025]],
+    [0x2f6fd0, [-0.06, -0.025], [0.0, 0.0]],
+    [0xe2b928, [-0.11, 0.005], [-0.005, 0.03]],
+    [0x2a2a2a, [0.035, 0.03], [0.075, -0.012]],
+    [0x2fa04f, [0.083, -0.02], [0.11, 0.0]],
+    [0x2a2a2a, [0.12, 0.004], [0.145, 0.05]],
+    [0xd23b2b, [-0.13, -0.05], [0.0, -0.05]],
+  ];
+  wires.forEach(([color, [x1, z1], [x2, z2]]) => {
+    const len = Math.hypot(x2 - x1, z2 - z1);
+    const lift = 0.006 + len * 0.18;
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(x1, top, z1),
+      new THREE.Vector3(x1 + (x2 - x1) * 0.15, top + lift * 0.85, z1 + (z2 - z1) * 0.15),
+      new THREE.Vector3((x1 + x2) / 2, top + lift, (z1 + z2) / 2),
+      new THREE.Vector3(x1 + (x2 - x1) * 0.85, top + lift * 0.85, z1 + (z2 - z1) * 0.85),
+      new THREE.Vector3(x2, top, z2),
+    ]);
+    g.add(mesh(new THREE.TubeGeometry(curve, 24, 0.0016, 6), mat({ color, roughness: 0.55 })));
+  });
+
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = { ledMat };
   return g;
 }
