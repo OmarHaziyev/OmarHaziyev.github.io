@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Illustration of an AND gate circuit on a breadboard with two buttons and an LED">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Illustration of an AND gate circuit on a breadboard with two buttons and an LED">
   <rect width="800" height="500" fill="#101216"/>
   <!-- breadboard -->
   <rect x="60" y="70" width="680" height="360" rx="14" fill="#e9e4d6"/>
