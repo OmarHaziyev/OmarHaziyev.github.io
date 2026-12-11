@@ -4,22 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Omar Haziyev</title>
+  <meta name="description" content="Omar Haziyev — Computer Science student at ADA University.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body data-page="home">
   <header class="site-header" id="site-header"></header>
 
   <main>
-    <section class="section container">
-      <h1>Omar Haziyev</h1>
+    <section class="hero container">
+      <div class="hero__text">
+        <span class="tag">Subject identified</span>
+        <h1 class="hero__name">Omar Haziyev</h1>
+        <p class="hero__role">Computer Science @ ADA University</p>
+        <p class="hero__intro">
+          I'm a CS student in Baku. Most of my free time goes to video games,
+          and the rest goes to my friends and family.
+        </p>
+        <p class="hero__intro">
+          This site has my projects from SITE 1101, and a game I built where
+          you survive a night in the ADA lab. If you'd rather not get scared,
+          the regular pages have everything too.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--danger" href="night-shift.html">▶ Start the night shift</a>
+          <a class="btn" href="about.html">About me</a>
+          <a class="btn" href="projects.html">Projects</a>
+        </div>
+      </div>
+
+      <div class="hero__photo">
+        <div class="cam-frame">
+          <img src="assets/images/profile.jpg" alt="Omar taking a mirror selfie in an elevator, wearing headphones and a dark jacket">
+          <span class="cam-frame__label">CAM 03 · ELEVATOR</span>
+          <span class="cam-frame__time" id="cam-time">12:00 AM</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container home-facts" aria-label="Quick facts">
+      <div class="facts">
+        <div class="fact">
+          <span class="fact__label">University</span>
+          <span class="fact__value">ADA</span>
+        </div>
+        <div class="fact">
+          <span class="fact__label">Major</span>
+          <span class="fact__value">Computer Science</span>
+        </div>
+        <div class="fact">
+          <span class="fact__label">Languages</span>
+          <span class="fact__value">AZ · EN</span>
+        </div>
+        <div class="fact">
+          <span class="fact__label">IELTS</span>
+          <span class="fact__value">8.0</span>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer" id="site-footer"></footer>
   <script src="js/layout.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
