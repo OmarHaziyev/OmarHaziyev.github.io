@@ -71,7 +71,7 @@ The office, the six camera rooms and the three threats are built in **3D with Th
 - The game uses **ES modules**, so open it through a local server (for example the VS Code *Live Server* extension), not by double-clicking the file
 - Fonts: Big Shoulders Display and Atkinson Hyperlegible (Google Fonts)
 - Hosted on **GitHub Pages**
-- Built with help from an AI coding agent (Claude Code); the full chat is submitted with the project
+- Built with help from an AI coding agent (Claude Code); the full chat is in [`project-4-chat-export.md`](project-4-chat-export.md)
 
 ## Run it locally
 
