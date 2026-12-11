@@ -16,14 +16,14 @@ export const POWER = {
   afterPowerOutRefill: 30,      // power given back after a power-out scare
 };
 
-/* Camera rooms. `x`/`y` place the button on the monitor map (in %). */
+/* Camera rooms. `x`/`y` centre the button on the camera map (in %). */
 export const ROOMS = {
-  lab:       { cam: "CAM 1", name: "Robotics Lab",     x: 8,  y: 8  },
-  hall:      { cam: "CAM 2", name: "Main Hall",        x: 40, y: 8  },
-  west:      { cam: "CAM 3", name: "West Corridor",    x: 14, y: 52 },
-  classroom: { cam: "CAM 4", name: "Classroom B-104",  x: 72, y: 8  },
-  east:      { cam: "CAM 5", name: "East Corridor",    x: 66, y: 52 },
-  server:    { cam: "CAM 6", name: "Server Room",      x: 84, y: 76 },
+  lab:       { cam: "CAM 1", name: "Robotics lab",     x: 14, y: 16 },
+  hall:      { cam: "CAM 2", name: "Main hall",        x: 46, y: 16 },
+  west:      { cam: "CAM 3", name: "West corridor",    x: 22, y: 58 },
+  classroom: { cam: "CAM 4", name: "Classroom B-104",  x: 84, y: 16 },
+  east:      { cam: "CAM 5", name: "East corridor",    x: 76, y: 58 },
+  server:    { cam: "CAM 6", name: "Server room",      x: 92, y: 82 },
 };
 
 /*
@@ -68,49 +68,49 @@ export const GATES = ["AND", "OR", "XOR", "NOT"];
 export const FILES = {
   robot: {
     id: "robot",
-    scareLine: "LINE DETECTED.",
-    label: "FILE 01",
-    title: "The Projects",
+    number: 1,
+    scareLine: "Line detected",
+    title: "The projects",
     lines: [
-      "<b>Project 1:</b> built the AND gate on a breadboard. Two buttons, one LED.",
-      "<b>Project 2:</b> taught 8th graders algorithmic thinking with MakeCode.",
-      "<b>Project 3:</b> coded an EV3 line-follower. Yes, the one that just got you.",
+      "Project 1: I built the AND gate on a breadboard. Two buttons, one LED.",
+      "Project 2: I taught 8th graders algorithmic thinking with MakeCode.",
+      "Project 3: I coded an EV3 line-follower. Yes, the one that just got you.",
     ],
     link: { href: "projects.html", text: "See the projects" },
   },
   graders: {
     id: "graders",
-    scareLine: "IS THIS ON THE TEST?",
-    label: "FILE 02",
-    title: "The Basics",
+    number: 2,
+    scareLine: "Is this on the test?",
+    title: "The basics",
     lines: [
-      "<b>Computer Science</b> student at <b>ADA University</b>.",
-      "Speaks <b>Azerbaijani</b> and <b>English</b>, IELTS 8.0.",
-      "Handy, since the 8th graders he taught were an English-speaking class.",
+      "I study Computer Science at ADA University.",
+      "I speak Azerbaijani and English (IELTS 8.0).",
+      "Handy, since the 8th graders I taught were an English-speaking class.",
     ],
-    link: { href: "about.html", text: "Full about page" },
+    link: { href: "about.html", text: "Read the About page" },
   },
   bubble: {
     id: "bubble",
-    scareLine: "*POP*",
-    label: "FILE 03",
-    title: "The Future",
+    number: 3,
+    scareLine: "Pop",
+    title: "The future",
     lines: [
-      "Plan: probably <b>not</b> computer science.",
+      "The plan: probably not computer science.",
       "At least not until the AI bubble pops.",
-      "Unneeded in 5 years or 50? Nobody knows.",
+      "Unneeded in 5 years or in 50? Nobody knows.",
     ],
   },
   power: {
     id: "power",
-    scareLine: "GOING UP?",
-    label: "FILE 04",
+    number: 4,
+    scareLine: "Going up?",
     title: "Who's Omar?",
     photo: "assets/images/profile.jpg",
     lines: [
-      "<b>Omar Haziyev</b>. The guy who built this place.",
-      "Off the clock: <b>video games</b>, a lot of them.",
-      "And time with <b>friends and family</b>.",
+      "Omar Haziyev. I built this place.",
+      "Off the clock: video games, a lot of them.",
+      "And time with my friends and family.",
     ],
   },
 };

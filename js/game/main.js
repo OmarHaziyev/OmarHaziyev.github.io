@@ -4,7 +4,6 @@
    ========================================================== */
 
 import { NIGHT, POWER, FILES } from "./config.js";
-import { ROBOT_SVG, GRADERS_SVG, BUBBLE_SVG, OFFICE_SVG, svgURL } from "./sprites.js";
 import { initAudio, startHum, stopHum, sfx } from "./audio.js";
 import { createOffice } from "./office.js";
 import { createCameras } from "./cameras.js";
@@ -32,42 +31,69 @@ const game = {
   powerOut: false,
 };
 
-const sprites = {
-  robot: svgURL(ROBOT_SVG),
-  graders: svgURL(GRADERS_SVG),
-  bubble: svgURL(BUBBLE_SVG),
-};
-
 const screens = {
+  stage:  document.getElementById("stage"),
   title:  document.getElementById("title-screen"),
   office: document.getElementById("office"),
   dark:   document.getElementById("dark"),
+  loading: document.getElementById("loading"),
 };
 
-document.getElementById("office-bg").innerHTML = OFFICE_SVG;
-document.getElementById("title-lurker").src = sprites.robot;
-
-game.office  = createOffice(game, sprites);
-game.cams    = createCameras(game, sprites);
+game.office  = createOffice(game);
 game.threats = createThreats(game);
-game.scares  = createScares(game, sprites);
+game.scares  = createScares(game);
 game.hud     = createHud(game);
+game.cams    = createCameras(game);
 
 let powerOutTimers = [];
+let last = performance.now();
+
+/* ---------- the 3D world (loaded after the fonts its signs use) ---------- */
+
+function webglAvailable() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+async function loadWorld() {
+  if (!webglAvailable()) throw new Error("no-webgl");
+  await Promise.all([
+    document.fonts.load('800 80px "Big Shoulders Display"'),
+    document.fonts.load('400 30px "Atkinson Hyperlegible"'),
+    document.fonts.load('700 30px "Atkinson Hyperlegible"'),
+  ]).catch(() => {});
+  const { createWorld } = await import("./world/world.js");
+  const world = createWorld(document.getElementById("world"), game);
+  world.warmUp();
+  return world;
+}
+
+try {
+  game.world = await loadWorld();
+  game.threats.reset();
+  screens.loading.hidden = true;
+  requestAnimationFrame(tick);
+} catch (error) {
+  console.error(error);
+  screens.loading.hidden = true;
+  document.getElementById("no-webgl").hidden = false;
+  document.getElementById("start-btn").disabled = true;
+}
 
 /* ---------- starting / ending ---------- */
 
 function startNight() {
+  if (!game.world) return;
   initAudio();
-  game.running = true;
-  game.paused = false;
-  game.time = 0;
-  game.hour = 0;
-  game.clockText = NIGHT.hours[0];
-  game.power = POWER.start;
-  game.strikes = 0;
+  Object.assign(game, {
+    running: true, paused: false, time: 0, hour: 0,
+    clockText: NIGHT.hours[0], power: POWER.start, strikes: 0, powerOut: false,
+  });
   game.filesFound.clear();
-  game.powerOut = false;
 
   clearPowerOut();
   game.threats.reset();
@@ -75,6 +101,8 @@ function startNight() {
   game.cams.reset();
   game.scares.hideAll();
   game.hud.reset();
+  game.world.setTitleMode(false);
+  game.world.setPower(true);
 
   screens.title.hidden = true;
   screens.office.hidden = false;
@@ -120,6 +148,7 @@ function resume(id) {
   if (id === "power") {
     clearPowerOut();
     game.power = POWER.afterPowerOutRefill;
+    game.world.setPower(true);
     startHum();
   }
   game.office.render();
@@ -144,6 +173,7 @@ function triggerPowerOut() {
   game.power = 0;
   game.cams.setOpen(false);
   game.office.powerOut();
+  game.world.setPower(false);
   stopHum();
   sfx.powerDown();
   screens.dark.hidden = false;
@@ -161,14 +191,12 @@ function clearPowerOut() {
 
 /* ---------- main loop ---------- */
 
-let last = performance.now();
-
 function tick(now) {
-  const dt = Math.min((now - last) / 1000, 0.1);
+  // rAF timestamps can be a hair older than performance.now(), so never go negative
+  const dt = Math.max(0, Math.min((now - last) / 1000, 0.1));
   last = now;
 
   if (game.running && !game.paused) {
-    // clock
     game.time += dt;
     const hour = Math.floor(game.time / NIGHT.secondsPerHour);
     if (hour !== game.hour) {
@@ -183,34 +211,34 @@ function tick(now) {
     }
 
     if (game.running) {
-      // power
       game.usage = computeUsage();
       if (!game.powerOut) {
         game.power -= game.usage * POWER.drainPerUsagePerSecond * dt;
         if (game.power <= 0) triggerPowerOut();
+        game.threats.update(dt);
       }
-
-      // threats keep coming even in the dark
-      if (!game.powerOut) game.threats.update(dt);
     }
   }
 
+  game.world.render(dt, now / 1000);
+  game.office.positionPanels(game.world.anchors());
   game.cams.update(dt);
   game.hud.render();
   requestAnimationFrame(tick);
 }
-
-requestAnimationFrame(tick);
 
 /* ---------- input ---------- */
 
 document.getElementById("start-btn").addEventListener("click", startNight);
 document.getElementById("again-btn").addEventListener("click", startNight);
 
-document.getElementById("skip-btn").addEventListener("click", () => {
+function showFilesOnly() {
   screens.title.hidden = true;
+  document.getElementById("no-webgl").hidden = true;
   game.scares.showEnd("skip");
-});
+}
+document.getElementById("skip-btn").addEventListener("click", showFilesOnly);
+document.getElementById("nowebgl-files").addEventListener("click", showFilesOnly);
 
 const howBtn = document.getElementById("how-btn");
 howBtn.addEventListener("click", () => {
@@ -219,6 +247,36 @@ howBtn.addEventListener("click", () => {
   howBtn.setAttribute("aria-expanded", String(!how.hidden));
 });
 
+// look around: holding the pointer near the left or right edge turns your head.
+// Over a button the view holds still, so the buttons never slide away.
+const EDGE = 0.55;
+function panFromPointer(event) {
+  if (!game.world || !game.running || game.camOpen) return;
+  if (event.target.closest("button, .ns-gate")) {
+    game.world.setPan(0);
+    return;
+  }
+  const rect = screens.stage.getBoundingClientRect();
+  const px = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  const strength = Math.max(0, (Math.abs(px) - EDGE) / (1 - EDGE));
+  game.world.setPan(Math.sign(px) * Math.min(1, strength * 1.4));
+}
+function stopPan() {
+  if (game.world) game.world.setPan(0);
+}
+// mouse: hovering is enough. Touch: press and hold near an edge.
+screens.stage.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "mouse" || event.buttons) panFromPointer(event);
+});
+screens.stage.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "mouse") panFromPointer(event);
+});
+screens.stage.addEventListener("pointerup", (event) => {
+  if (event.pointerType !== "mouse") stopPan();
+});
+screens.stage.addEventListener("pointercancel", stopPan);
+screens.stage.addEventListener("pointerleave", stopPan);
+
 document.addEventListener("keydown", (event) => {
   if (!game.running || game.paused) return;
 
@@ -226,12 +284,21 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault();
     game.cams.setOpen(!game.camOpen);
   }
-  // keyboard shortcuts for the gate switches
   if (game.office.isGateOpen()) {
     if (event.key === "a" || event.key === "1") game.office.flip("a");
     if (event.key === "b" || event.key === "2") game.office.flip("b");
   }
+  // hold the arrow keys to look around too
+  if (event.key === "ArrowLeft") game.world.setPan(-1);
+  if (event.key === "ArrowRight") game.world.setPan(1);
+});
+
+document.addEventListener("keyup", (event) => {
+  if (game.world && (event.key === "ArrowLeft" || event.key === "ArrowRight")) game.world.setPan(0);
 });
 
 // preload the profile photo so the power-out scare is instant
 new Image().src = FILES.power.photo;
+
+// testing aid: night-shift.html#debug exposes the game state in the console
+if (location.hash === "#debug") window.nightShift = game;
