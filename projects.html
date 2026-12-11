@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects · Omar Haziyev</title>
-  <meta name="description" content="Projects by Omar Haziyev: logic gates, Hour of Code, EV3 line-following robot, and this website.">
+  <meta name="description" content="Projects by Omar Haziyev: logic gates on a breadboard, Hour of Code at School No. 6, an EV3 line-following robot, and this website.">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/pages.css">
@@ -16,89 +16,83 @@
 <body data-page="projects">
   <header class="site-header" id="site-header"></header>
 
-  <main class="container section">
-    <header class="page-head">
-      <span class="tag">Evidence log</span>
-      <h1>Projects</h1>
-      <p class="page-head__lead">What I built and did in SITE 1101. Click any image to see it bigger.</p>
+  <main class="wrap">
+    <header class="floor-head">
+      <h1 class="engraved">Projects</h1>
+      <p>What I built in SITE 1101. The pictures are scenes from my game, rebuilt in 3D. Click one to see it bigger.</p>
     </header>
 
-    <div class="project-list">
+    <div class="plaques">
 
-      <article class="project">
-        <button class="project__media" type="button" data-lightbox>
-          <img src="assets/images/projects/logic-gates.svg" alt="AND gate circuit on a breadboard with two buttons and an LED">
+      <article class="plaque">
+        <button class="plaque__media" type="button" data-lightbox>
+          <img src="assets/images/projects/logic-gates.jpg" width="1600" height="1000"
+               alt="3D render of a breadboard with two push buttons, two transistors, a resistor, a red LED and jumper wires">
         </button>
-        <div class="project__body">
-          <span class="project__num">Project 01</span>
-          <h2 class="project__title">Logic Gates on a Breadboard</h2>
-          <p class="project__role">My part: the AND gate</p>
+        <div>
+          <span class="plaque__no">Project 1</span>
+          <h2 class="engraved">Logic gates on a breadboard</h2>
+          <p class="plaque__role">My part: the AND gate</p>
           <p>
-            My team and I built OR, AND, NOT and XOR gates from scratch, using
-            transistors, buttons, cables and a breadboard. I worked on the AND gate:
-            the LED turns on only when both buttons are pressed.
+            My team built OR, AND, NOT and XOR gates out of transistors, buttons
+            and cables on a breadboard. I built the AND gate. Press one button and
+            nothing happens. Press both and the LED lights up.
           </p>
-          <ul class="project__tags">
-            <li>Breadboard</li><li>Transistors</li><li>Teamwork</li>
-          </ul>
         </div>
       </article>
 
-      <article class="project">
-        <button class="project__media" type="button" data-lightbox>
-          <img src="assets/images/projects/hour-of-code.svg" alt="Block-based coding lesson shown on a classroom screen">
+      <article class="plaque">
+        <button class="plaque__media" type="button" data-lightbox>
+          <img src="assets/images/projects/hour-of-code.jpg" width="1600" height="1000" loading="lazy"
+               alt="3D render of an empty classroom with MakeCode-style code blocks on the board: on start, repeat 4 times, move 10 steps, turn right 90 degrees">
         </button>
-        <div class="project__body">
-          <span class="project__num">Project 02</span>
-          <h2 class="project__title">Hour of Code at School No. 6</h2>
-          <p class="project__role">Teaching 8th grade IB MYP students</p>
+        <div>
+          <span class="plaque__no">Project 2</span>
+          <h2 class="engraved">Hour of Code at School No. 6</h2>
+          <p class="plaque__role">Teaching an 8th grade IB MYP class</p>
           <p>
-            We visited School No. 6 and worked with an English-speaking 8th grade
-            IB MYP class. We gave them a first look at algorithmic thinking with
-            Microsoft MakeCode, where you snap code blocks together.
+            We visited School No. 6 and spent a lesson with an English-speaking
+            8th grade class. Using Microsoft MakeCode, we showed them the idea
+            behind algorithmic thinking: break a problem into small steps, then
+            snap the steps together.
           </p>
-          <ul class="project__tags">
-            <li>MakeCode</li><li>Teaching</li><li>Algorithms</li>
-          </ul>
         </div>
       </article>
 
-      <article class="project">
-        <button class="project__media" type="button" data-lightbox>
-          <img src="assets/images/projects/line-follower.svg" alt="Top view of a robot following a black line on a track">
+      <article class="plaque">
+        <button class="plaque__media" type="button" data-lightbox>
+          <img src="assets/images/projects/line-follower.jpg" width="1600" height="1000" loading="lazy"
+               alt="3D render of LINE-E, a boxy tracked robot, sitting on a black line on a lab floor">
         </button>
-        <div class="project__body">
-          <span class="project__num">Project 03</span>
-          <h2 class="project__title">EV3 Line-Following Robot</h2>
-          <p class="project__role">My part: all of the code</p>
+        <div>
+          <span class="plaque__no">Project 3</span>
+          <h2 class="engraved">EV3 line-following robot</h2>
+          <p class="plaque__role">My part: the code</p>
           <p>
-            We built a LEGO EV3 robot that follows a black line using its colour
-            sensor. I did the coding and didn't touch the build. I wrote it with
-            Claude's help, which was allowed for this project.
+            We built a LEGO EV3 robot that follows a black line with its colour
+            sensor. I wrote the code and left the building to my teammates. I
+            used Claude to help write it, which was allowed for this project.
+            In the game it comes back as LINE-E, and it is not friendly.
           </p>
-          <ul class="project__tags">
-            <li>LEGO EV3</li><li>Sensors</li><li>AI-assisted coding</li>
-          </ul>
         </div>
       </article>
 
-      <article class="project">
-        <button class="project__media" type="button" data-lightbox>
-          <img src="assets/images/projects/night-shift.jpg" alt="Screenshot of the Night Shift at ADA game: the security office with two doors and a camera monitor">
+      <article class="plaque">
+        <button class="plaque__media" type="button" data-lightbox>
+          <img src="assets/images/projects/night-shift.jpg" width="1568" height="925" loading="lazy"
+               alt="Title screen of Night Shift at ADA: a dark 3D security office with a desk, a laptop and a whiteboard">
         </button>
-        <div class="project__body">
-          <span class="project__num">Project 04</span>
-          <h2 class="project__title">This Website + Night Shift at ADA</h2>
-          <p class="project__role">Built with AI, hosted on GitHub Pages</p>
+        <div>
+          <span class="plaque__no">Project 4</span>
+          <h2 class="engraved">This website</h2>
+          <p class="plaque__role">Plain HTML, CSS and JavaScript, hosted on GitHub Pages</p>
           <p>
-            A plain HTML, CSS and JavaScript portfolio. The About page also comes
-            as a horror game, where you survive a night in the ADA lab and every
-            jumpscare tells you something about me.
+            The site is laid out like a building, and the floor buttons at the top
+            work like an elevator. In the basement is Night Shift at ADA, a 3D
+            horror game made with Three.js. Every time something catches you, you
+            find out something about me.
           </p>
-          <ul class="project__tags">
-            <li>HTML/CSS/JS</li><li>Git</li><li>Game</li>
-          </ul>
-          <a class="btn btn--danger project__cta" href="night-shift.html">▶ Play it</a>
+          <a class="push push--oak" href="night-shift.html">Play Night Shift</a>
         </div>
       </article>
 
@@ -106,7 +100,9 @@
   </main>
 
   <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/led.js"></script>
   <script src="js/layout.js"></script>
+  <script src="js/elevator.js"></script>
   <script src="js/lightbox.js"></script>
 </body>
 </html>
